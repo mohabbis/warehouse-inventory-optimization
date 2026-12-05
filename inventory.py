@@ -1,8 +1,10 @@
 # AI assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
-# I used AI to help draft inventory simulation, demand and policy generation, policy evaluation, serial execution, and performance timing.
+# I used AI to help draft inventory simulation, demand and policy generation, policy evaluation, serial and parallel execution, and performance timing.
 
 import random
 import time
+import multiprocessing
+import sys
 
 
 def simulate_inventory(daily_demand, reorder_point, order_quantity,
@@ -122,14 +124,14 @@ def evaluate_policy(policy, demand_scenarios):
     }
 
 
-def run_serial():
+def run_serial(num_scenarios=100):
     """Evaluate all inventory policies sequentially and measure runtime."""
     total_start = time.perf_counter()
 
     # Generate demand scenarios and inventory policies.
     preparation_start = time.perf_counter()
 
-    demand_scenarios = generate_demand(100, 365, 10, 50, 42)
+    demand_scenarios = generate_demand(num_scenarios, 365, 10, 50, 42)
     policies = generate_policies()
 
     preparation_time = time.perf_counter() - preparation_start
@@ -171,16 +173,90 @@ def run_serial():
     }
 
 
-if __name__ == "__main__":
-    serial_results = run_serial()
-    best_policy = serial_results["best_policy"]
+def run_parallel(num_workers, num_scenarios=100):
+    """Evaluate inventory policies using multiprocessing and measure runtime."""
+    total_start = time.perf_counter()
 
-    print("Warehouse Inventory Optimization - Serial")
+    # Generate the same demand scenarios and policies as the serial version.
+    preparation_start = time.perf_counter()
+
+    demand_scenarios = generate_demand(num_scenarios, 365, 10, 50, 42)
+    policies = generate_policies()
+
+    preparation_time = time.perf_counter() - preparation_start
+
+    # Prepare tasks and evaluate policies using multiple worker processes.
+    evaluation_start = time.perf_counter()
+
+    tasks = []
+
+    for policy in policies:
+        tasks.append((policy, demand_scenarios))
+
+    with multiprocessing.Pool(processes=num_workers) as pool:
+        results = pool.starmap(evaluate_policy, tasks, chunksize=4)
+        pool.close()
+        pool.join()
+
+    evaluation_time = time.perf_counter() - evaluation_start
+
+    # Identify the policy with the lowest average cost.
+    selection_start = time.perf_counter()
+
+    best_policy = results[0]
+
+    for result in results:
+        if result["average_cost"] < best_policy["average_cost"]:
+            best_policy = result
+
+    selection_time = time.perf_counter() - selection_start
+
+    total_time = time.perf_counter() - total_start
+
+    return {
+        "num_scenarios": len(demand_scenarios),
+        "num_policies": len(policies),
+        "num_simulations": len(demand_scenarios) * len(policies),
+        "best_policy": best_policy,
+        "results": results,
+        "preparation_time": preparation_time,
+        "evaluation_time": evaluation_time,
+        "selection_time": selection_time,
+        "total_time": total_time
+    }
+
+
+if __name__ == "__main__":
+    # Default experimental parameters.
+    num_workers = 1
+    num_scenarios = 100
+
+    # Read optional command-line arguments.
+    if len(sys.argv) > 1:
+        num_workers = int(sys.argv[1])
+
+    if len(sys.argv) > 2:
+        num_scenarios = int(sys.argv[2])
+
+    if num_workers < 1 or num_scenarios < 1:
+        raise ValueError("Workers and scenarios must be positive integers.")
+
+    # Select serial or parallel execution.
+    if num_workers == 1:
+        execution_type = "Serial"
+        experiment_results = run_serial(num_scenarios)
+    else:
+        execution_type = "Parallel"
+        experiment_results = run_parallel(num_workers, num_scenarios)
+
+    best_policy = experiment_results["best_policy"]
+
+    print(f"Warehouse Inventory Optimization - {execution_type}")
     print("-----------------------------------------")
-    print("CPU cores: 1")
-    print("Demand scenarios:", serial_results["num_scenarios"])
-    print("Inventory policies:", serial_results["num_policies"])
-    print("Total simulations:", serial_results["num_simulations"])
+    print("CPU cores requested:", num_workers)
+    print("Demand scenarios:", experiment_results["num_scenarios"])
+    print("Inventory policies:", experiment_results["num_policies"])
+    print("Total simulations:", experiment_results["num_simulations"])
 
     print("\nOptimal Inventory Policy")
     print("Reorder point:", best_policy["reorder_point"])
@@ -188,7 +264,7 @@ if __name__ == "__main__":
     print(f"Average total cost: ${best_policy['average_cost']:.2f}")
 
     print("\nPerformance Timings")
-    print(f"Preparation time: {serial_results['preparation_time']:.6f} seconds")
-    print(f"Policy evaluation time: {serial_results['evaluation_time']:.6f} seconds")
-    print(f"Policy selection time: {serial_results['selection_time']:.6f} seconds")
-    print(f"Total runtime: {serial_results['total_time']:.6f} seconds")
+    print(f"Preparation time: {experiment_results['preparation_time']:.6f} seconds")
+    print(f"Policy evaluation time: {experiment_results['evaluation_time']:.6f} seconds")
+    print(f"Policy selection time: {experiment_results['selection_time']:.6f} seconds")
+    print(f"Total runtime: {experiment_results['total_time']:.6f} seconds")
