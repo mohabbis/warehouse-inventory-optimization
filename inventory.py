@@ -1,8 +1,8 @@
 # AI assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
-# I used AI to help draft the inventory simulation, demand generation, policy generation, and policy evaluation functions.
-# I verified the implementation through 11 correctness tests.
+# I used AI to help draft inventory simulation, demand and policy generation, policy evaluation, serial execution, and performance timing.
 
 import random
+import time
 
 
 def simulate_inventory(daily_demand, reorder_point, order_quantity,
@@ -39,7 +39,7 @@ def simulate_inventory(daily_demand, reorder_point, order_quantity,
         total_holding_cost += inventory * holding_cost
         total_stockout_cost += unmet_demand * stockout_cost
 
-        # Include all outstanding orders in the inventory position.
+        # Include outstanding orders in the inventory position.
         inventory_position = inventory
         for order in outstanding_orders:
             inventory_position += order[1]
@@ -65,7 +65,8 @@ def simulate_inventory(daily_demand, reorder_point, order_quantity,
     }
 
 
-def generate_demand(num_scenarios, num_days, min_demand, max_demand, seed):
+def generate_demand(num_scenarios, num_days, min_demand,
+                    max_demand, seed):
     """Generate reproducible daily demand scenarios."""
     rng = random.Random(seed)
     scenarios = []
@@ -119,3 +120,75 @@ def evaluate_policy(policy, demand_scenarios):
         "order_quantity": order_quantity,
         "average_cost": average_cost
     }
+
+
+def run_serial():
+    """Evaluate all inventory policies sequentially and measure runtime."""
+    total_start = time.perf_counter()
+
+    # Generate demand scenarios and inventory policies.
+    preparation_start = time.perf_counter()
+
+    demand_scenarios = generate_demand(100, 365, 10, 50, 42)
+    policies = generate_policies()
+
+    preparation_time = time.perf_counter() - preparation_start
+
+    # Evaluate every policy sequentially.
+    evaluation_start = time.perf_counter()
+
+    results = []
+
+    for policy in policies:
+        result = evaluate_policy(policy, demand_scenarios)
+        results.append(result)
+
+    evaluation_time = time.perf_counter() - evaluation_start
+
+    # Identify the policy with the lowest average cost.
+    selection_start = time.perf_counter()
+
+    best_policy = results[0]
+
+    for result in results:
+        if result["average_cost"] < best_policy["average_cost"]:
+            best_policy = result
+
+    selection_time = time.perf_counter() - selection_start
+
+    total_time = time.perf_counter() - total_start
+
+    return {
+        "num_scenarios": len(demand_scenarios),
+        "num_policies": len(policies),
+        "num_simulations": len(demand_scenarios) * len(policies),
+        "best_policy": best_policy,
+        "results": results,
+        "preparation_time": preparation_time,
+        "evaluation_time": evaluation_time,
+        "selection_time": selection_time,
+        "total_time": total_time
+    }
+
+
+if __name__ == "__main__":
+    serial_results = run_serial()
+    best_policy = serial_results["best_policy"]
+
+    print("Warehouse Inventory Optimization - Serial")
+    print("-----------------------------------------")
+    print("CPU cores: 1")
+    print("Demand scenarios:", serial_results["num_scenarios"])
+    print("Inventory policies:", serial_results["num_policies"])
+    print("Total simulations:", serial_results["num_simulations"])
+
+    print("\nOptimal Inventory Policy")
+    print("Reorder point:", best_policy["reorder_point"])
+    print("Order quantity:", best_policy["order_quantity"])
+    print(f"Average total cost: ${best_policy['average_cost']:.2f}")
+
+    print("\nPerformance Timings")
+    print(f"Preparation time: {serial_results['preparation_time']:.6f} seconds")
+    print(f"Policy evaluation time: {serial_results['evaluation_time']:.6f} seconds")
+    print(f"Policy selection time: {serial_results['selection_time']:.6f} seconds")
+    print(f"Total runtime: {serial_results['total_time']:.6f} seconds")
