@@ -1,7 +1,8 @@
-# AI Assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
-# Used to assist with drafting correctness tests for simulate_inventory() based on manually calculated expected results.
+# AI assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
+# I used AI to help draft correctness tests for inventory simulation, demand generation, policy generation, and policy evaluation.
+# I reviewed and successfully executed all 11 tests.
 
-from inventory import simulate_inventory
+from inventory import simulate_inventory, generate_demand, generate_policies, evaluate_policy
 
 
 def test_reference_simulation():
@@ -130,6 +131,70 @@ def test_reorder_boundary():
     assert result["total_unmet_demand"] == 0
 
 
+def test_demand_reproducibility():
+    demand1 = generate_demand(3, 5, 10, 50, 42)
+    demand2 = generate_demand(3, 5, 10, 50, 42)
+
+    assert demand1 == demand2
+
+
+def test_demand_dimensions_and_range():
+    scenarios = generate_demand(100, 365, 10, 50, 42)
+
+    assert len(scenarios) == 100
+
+    for scenario in scenarios:
+        assert len(scenario) == 365
+
+        for demand in scenario:
+            assert 10 <= demand <= 50
+
+
+def test_policy_generation():
+    policies = generate_policies()
+
+    assert len(policies) == 513
+    assert len(set(policies)) == 513
+    assert policies[0] == (20, 40)
+    assert policies[-1] == (200, 300)
+
+    reorder_points = set()
+    order_quantities = set()
+
+    for reorder_point, order_quantity in policies:
+        reorder_points.add(reorder_point)
+        order_quantities.add(order_quantity)
+
+    assert reorder_points == set(range(20, 201, 10))
+    assert order_quantities == set(range(40, 301, 10))
+
+
+def test_policy_average_cost():
+    scenarios = [
+        [10, 20],
+        [40, 50]
+    ]
+
+    result = evaluate_policy((20, 40), scenarios)
+
+    assert result["reorder_point"] == 20
+    assert result["order_quantity"] == 40
+    assert result["average_cost"] == 53.75
+
+
+def test_policy_replenishment_and_stockouts():
+    scenarios = [
+        [50, 50, 50, 50],
+        [10, 10, 10, 10]
+    ]
+
+    result = evaluate_policy((90, 100), scenarios)
+
+    assert result["reorder_point"] == 90
+    assert result["order_quantity"] == 100
+    assert result["average_cost"] == 356.25
+
+
 if __name__ == "__main__":
     test_reference_simulation()
     print("PASS: Six-day reference simulation")
@@ -149,4 +214,19 @@ if __name__ == "__main__":
     test_reorder_boundary()
     print("PASS: Reorder point boundary")
 
-    print("All 6 tests passed.")
+    test_demand_reproducibility()
+    print("PASS: Demand reproducibility")
+
+    test_demand_dimensions_and_range()
+    print("PASS: Demand dimensions and range")
+
+    test_policy_generation()
+    print("PASS: Policy generation")
+
+    test_policy_average_cost()
+    print("PASS: Average policy cost")
+
+    test_policy_replenishment_and_stockouts()
+    print("PASS: Policy replenishment and stockouts")
+
+    print("All 11 tests passed.")
