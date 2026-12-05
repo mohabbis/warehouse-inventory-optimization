@@ -1,8 +1,11 @@
 # AI assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
-# I used AI to help draft correctness tests for inventory simulation, demand generation, policy generation, and policy evaluation.
-# I reviewed and successfully executed all 11 tests.
+# I used AI to help draft inventory correctness tests and serial-parallel equivalence tests.
+# I reviewed the test cases, checked expected results against the inventory model, and independently executed the tests to verify correctness.
+
+import math
 
 from inventory import simulate_inventory, generate_demand, generate_policies, evaluate_policy
+from inventory import run_serial, run_parallel
 
 
 def test_reference_simulation():
@@ -195,6 +198,74 @@ def test_policy_replenishment_and_stockouts():
     assert result["average_cost"] == 356.25
 
 
+def compare_execution_results(serial, parallel, num_scenarios):
+    """Compare computational results from serial and parallel execution."""
+
+    # Verify that both versions evaluate the same workload.
+    assert serial["num_scenarios"] == parallel["num_scenarios"] == num_scenarios
+    assert serial["num_policies"] == parallel["num_policies"] == 513
+    assert serial["num_simulations"] == parallel["num_simulations"] == 513 * num_scenarios
+
+    serial_results = serial["results"]
+    parallel_results = parallel["results"]
+
+    assert len(serial_results) == 513
+    assert len(parallel_results) == 513
+
+    policies = generate_policies()
+
+    # Compare every policy and its average cost in the original order.
+    for i in range(len(policies)):
+        serial_policy = serial_results[i]
+        parallel_policy = parallel_results[i]
+        reorder_point, order_quantity = policies[i]
+
+        assert serial_policy["reorder_point"] == parallel_policy["reorder_point"] == reorder_point
+        assert serial_policy["order_quantity"] == parallel_policy["order_quantity"] == order_quantity
+
+        assert math.isclose(
+            serial_policy["average_cost"],
+            parallel_policy["average_cost"],
+            rel_tol=1e-9,
+            abs_tol=1e-8
+        ), f"Cost mismatch for policy {policies[i]}"
+
+    # Verify that both versions identify the same optimal policy.
+    serial_best = serial["best_policy"]
+    parallel_best = parallel["best_policy"]
+
+    assert serial_best["reorder_point"] == parallel_best["reorder_point"]
+    assert serial_best["order_quantity"] == parallel_best["order_quantity"]
+
+    assert math.isclose(
+        serial_best["average_cost"],
+        parallel_best["average_cost"],
+        rel_tol=1e-9,
+        abs_tol=1e-8
+    )
+
+    # Verify that the reported optimal policy has the minimum cost.
+    for result in serial_results:
+        assert serial_best["average_cost"] <= result["average_cost"]
+
+    for result in parallel_results:
+        assert parallel_best["average_cost"] <= result["average_cost"]
+
+
+def test_serial_parallel_two_workers():
+    serial = run_serial(num_scenarios=10)
+    parallel = run_parallel(num_workers=2, num_scenarios=10)
+
+    compare_execution_results(serial, parallel, 10)
+
+
+def test_serial_parallel_four_workers():
+    serial = run_serial(num_scenarios=10)
+    parallel = run_parallel(num_workers=4, num_scenarios=10)
+
+    compare_execution_results(serial, parallel, 10)
+
+
 if __name__ == "__main__":
     test_reference_simulation()
     print("PASS: Six-day reference simulation")
@@ -229,4 +300,10 @@ if __name__ == "__main__":
     test_policy_replenishment_and_stockouts()
     print("PASS: Policy replenishment and stockouts")
 
-    print("All 11 tests passed.")
+    test_serial_parallel_two_workers()
+    print("PASS: Serial-parallel equivalence (2 workers)")
+
+    test_serial_parallel_four_workers()
+    print("PASS: Serial-parallel equivalence (4 workers)")
+
+    print("All 13 tests passed.")
