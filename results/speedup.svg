@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#222222">
+<text x="450" y="32" text-anchor="middle" font-size="23" font-weight="bold">Warehouse Inventory Optimization: Parallel Speedup</text>
+<text x="450" y="57" text-anchor="middle" font-size="14">Great Lakes HPC | 500 demand scenarios | 3 repetitions per CPU count</text>
+<line x1="85" y1="510.0" x2="850" y2="510.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="515.0" text-anchor="end" font-size="13">0</text>
+<line x1="85" y1="464.44444444444446" x2="850" y2="464.44444444444446" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="469.44444444444446" text-anchor="end" font-size="13">2</text>
+<line x1="85" y1="418.8888888888889" x2="850" y2="418.8888888888889" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="423.8888888888889" text-anchor="end" font-size="13">4</text>
+<line x1="85" y1="373.33333333333337" x2="850" y2="373.33333333333337" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="378.33333333333337" text-anchor="end" font-size="13">6</text>
+<line x1="85" y1="327.7777777777778" x2="850" y2="327.7777777777778" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="332.7777777777778" text-anchor="end" font-size="13">8</text>
+<line x1="85" y1="282.2222222222222" x2="850" y2="282.2222222222222" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="287.2222222222222" text-anchor="end" font-size="13">10</text>
+<line x1="85" y1="236.66666666666669" x2="850" y2="236.66666666666669" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="241.66666666666669" text-anchor="end" font-size="13">12</text>
+<line x1="85" y1="191.1111111111111" x2="850" y2="191.1111111111111" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="196.1111111111111" text-anchor="end" font-size="13">14</text>
+<line x1="85" y1="145.5555555555556" x2="850" y2="145.5555555555556" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="150.5555555555556" text-anchor="end" font-size="13">16</text>
+<line x1="85" y1="100.0" x2="850" y2="100.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="73" y="105.0" text-anchor="end" font-size="13">18</text>
+<line x1="132.8125" y1="100" x2="132.8125" y2="510" stroke="#eeeeee" stroke-width="1"/>
+<text x="132.8125" y="533" text-anchor="middle" font-size="13">1</text>
+<line x1="180.625" y1="100" x2="180.625" y2="510" stroke="#eeeeee" stroke-width="1"/>
+<text x="180.625" y="533" text-anchor="middle" font-size="13">2</text>
+<line x1="276.25" y1="100" x2="276.25" y2="510" stroke="#eeeeee" stroke-width="1"/>
+<text x="276.25" y="533" text-anchor="middle" font-size="13">4</text>
+<line x1="467.5" y1="100" x2="467.5" y2="510" stroke="#eeeeee" stroke-width="1"/>
+<text x="467.5" y="533" text-anchor="middle" font-size="13">8</text>
+<line x1="850.0" y1="100" x2="850.0" y2="510" stroke="#eeeeee" stroke-width="1"/>
+<text x="850.0" y="533" text-anchor="middle" font-size="13">16</text>
+<line x1="85" y1="510" x2="850" y2="510" stroke="#222222" stroke-width="1.5"/>
+<line x1="85" y1="100" x2="85" y2="510" stroke="#222222" stroke-width="1.5"/>
+<text x="467.5" y="565" text-anchor="middle" font-size="16">Number of CPUs</text>
+<text x="25" y="305" text-anchor="middle" transform="rotate(-90 25 305)" font-size="16">Speedup (T1 / TN)</text>
+<polyline points="132.8125,487.2222 180.6250,464.4444 276.2500,418.8889 467.5000,327.7778 850.0000,145.5556" fill="none" stroke="#777777" stroke-width="2.5" stroke-dasharray="8,5" stroke-linejoin="round"/>
+<polyline points="132.8125,487.2222 180.6250,464.6097 276.2500,419.8732 467.5000,332.3058 850.0000,164.4255" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3,5" stroke-linejoin="round"/>
+<polyline points="132.8125,487.2222 180.6250,464.9025 276.2500,419.8141 467.5000,338.6989 850.0000,200.2687" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="132.8125" cy="487.2222" r="4.5" fill="#2563eb" stroke="white" stroke-width="1"/>
+<circle cx="180.6250" cy="464.9025" r="4.5" fill="#2563eb" stroke="white" stroke-width="1"/>
+<circle cx="276.2500" cy="419.8141" r="4.5" fill="#2563eb" stroke="white" stroke-width="1"/>
+<circle cx="467.5000" cy="338.6989" r="4.5" fill="#2563eb" stroke="white" stroke-width="1"/>
+<circle cx="850.0000" cy="200.2687" r="4.5" fill="#2563eb" stroke="white" stroke-width="1"/>
+<rect x="95" y="105" width="255" height="100" rx="4" fill="white" stroke="#cccccc"/>
+<line x1="110" y1="120" x2="145" y2="120" stroke="#777777" stroke-width="2.5" stroke-dasharray="8,5"/>
+<text x="155" y="125" font-size="13">Ideal Linear Speedup</text>
+<line x1="110" y1="150" x2="145" y2="150" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3,5"/>
+<text x="155" y="155" font-size="13">Amdahl's Law Prediction</text>
+<line x1="110" y1="180" x2="145" y2="180" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="127.5" cy="180" r="4.5" fill="#2563eb"/>
+<text x="155" y="185" font-size="13">Measured Speedup</text>
+</g>
+</svg>
