@@ -1,0 +1,11 @@
+JobID           JobName  Partition      State ExitCode  AllocCPUS    Elapsed   TotalCPU    CPUTime     ReqMem     MaxRSS        NodeList 
+------------ ---------- ---------- ---------- -------- ---------- ---------- ---------- ---------- ---------- ---------- --------------- 
+363087       inventory+   standard  COMPLETED      0:0          4   00:00:03  00:03.893   00:00:12         2G                     gl3009 
+363087.batch      batch             COMPLETED      0:0          4   00:00:03  00:03.893   00:00:12                18428K          gl3009 
+363087.exte+     extern             COMPLETED      0:0          4   00:00:03   00:00:00   00:00:12                                gl3009 
+363210       inventory+   standard  COMPLETED      0:0          1   00:05:35  05:33.363   00:05:35         2G                     gl3011 
+363210.batch      batch             COMPLETED      0:0          1   00:05:35  05:33.363   00:05:35                13488K          gl3011 
+363210.exte+     extern             COMPLETED      0:0          1   00:05:35   00:00:00   00:05:35                                gl3011 
+363284       inventory+   standard  COMPLETED      0:0         16   00:00:04  00:49.293   00:01:04         8G                     gl3025 
+363284.batch      batch             COMPLETED      0:0         16   00:00:04  00:49.293   00:01:04                77792K          gl3025 
+363284.exte+     extern             COMPLETED      0:0         16   00:00:04   00:00:00   00:01:04                                gl3025 

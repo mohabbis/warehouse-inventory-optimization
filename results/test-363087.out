@@ -1,0 +1,19 @@
+Job ID: 363087
+Compute node: gl3009.arc-ts.umich.edu
+Allocated CPUs: 4
+Git commit: 41c0ff7
+Python 3.6.8
+PASS: Six-day reference simulation
+PASS: Sufficient inventory
+PASS: Insufficient inventory
+PASS: Delivery timing
+PASS: Outstanding orders
+PASS: Reorder point boundary
+PASS: Demand reproducibility
+PASS: Demand dimensions and range
+PASS: Policy generation
+PASS: Average policy cost
+PASS: Policy replenishment and stockouts
+PASS: Serial-parallel equivalence (2 workers)
+PASS: Serial-parallel equivalence (4 workers)
+All 13 tests passed.
