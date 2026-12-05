@@ -1,5 +1,6 @@
 # AI assistance: OpenAI ChatGPT (GPT-6.2), December 5, 2026.
 # I used AI to help draft inventory simulation, demand and policy generation, policy evaluation, serial and parallel execution, and performance timing.
+# I defined the computational model and experimental parameters, reviewed the implementation, and verified consistent results through local serial and parallel execution.
 
 import random
 import time
