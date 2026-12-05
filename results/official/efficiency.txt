@@ -1,0 +1,177 @@
+Job ID: 363351
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:47
+CPU Efficiency: 100.00% of 00:00:47 core-walltime
+Job Wall-clock time: 00:00:47
+Memory Utilized: 8.29 MB
+Memory Efficiency: 0.40% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363352
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 2
+CPU Utilized: 00:00:48
+CPU Efficiency: 96.00% of 00:00:50 core-walltime
+Job Wall-clock time: 00:00:25
+Memory Utilized: 18.84 MB
+Memory Efficiency: 0.92% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363353
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:47
+CPU Efficiency: 97.92% of 00:00:48 core-walltime
+Job Wall-clock time: 00:00:12
+Memory Utilized: 26.82 MB
+Memory Efficiency: 1.31% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363354
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:47
+CPU Efficiency: 83.93% of 00:00:56 core-walltime
+Job Wall-clock time: 00:00:07
+Memory Utilized: 42.86 MB
+Memory Efficiency: 2.09% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363355
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:00:49
+CPU Efficiency: 76.56% of 00:01:04 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 76.02 MB
+Memory Efficiency: 3.71% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363357
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:48
+CPU Efficiency: 100.00% of 00:00:48 core-walltime
+Job Wall-clock time: 00:00:48
+Memory Utilized: 8.21 MB
+Memory Efficiency: 0.40% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363360
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 2
+CPU Utilized: 00:00:48
+CPU Efficiency: 100.00% of 00:00:48 core-walltime
+Job Wall-clock time: 00:00:24
+Memory Utilized: 18.68 MB
+Memory Efficiency: 0.91% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363361
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:47
+CPU Efficiency: 97.92% of 00:00:48 core-walltime
+Job Wall-clock time: 00:00:12
+Memory Utilized: 26.88 MB
+Memory Efficiency: 1.31% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363364
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:48
+CPU Efficiency: 85.71% of 00:00:56 core-walltime
+Job Wall-clock time: 00:00:07
+Memory Utilized: 42.89 MB
+Memory Efficiency: 2.09% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363365
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:00:49
+CPU Efficiency: 76.56% of 00:01:04 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 75.21 MB
+Memory Efficiency: 3.67% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363366
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:48
+CPU Efficiency: 97.96% of 00:00:49 core-walltime
+Job Wall-clock time: 00:00:49
+Memory Utilized: 8.33 MB
+Memory Efficiency: 0.41% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363367
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 2
+CPU Utilized: 00:00:48
+CPU Efficiency: 100.00% of 00:00:48 core-walltime
+Job Wall-clock time: 00:00:24
+Memory Utilized: 18.76 MB
+Memory Efficiency: 0.92% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363368
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:47
+CPU Efficiency: 90.38% of 00:00:52 core-walltime
+Job Wall-clock time: 00:00:13
+Memory Utilized: 26.82 MB
+Memory Efficiency: 1.31% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363369
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 8
+CPU Utilized: 00:00:48
+CPU Efficiency: 85.71% of 00:00:56 core-walltime
+Job Wall-clock time: 00:00:07
+Memory Utilized: 42.94 MB
+Memory Efficiency: 2.10% of 2.00 GB (2.00 GB/node)
+
+Job ID: 363370
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:00:49
+CPU Efficiency: 76.56% of 00:01:04 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 75.51 MB
+Memory Efficiency: 3.69% of 2.00 GB (2.00 GB/node)
+

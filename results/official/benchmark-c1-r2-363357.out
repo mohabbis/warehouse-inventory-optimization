@@ -1,0 +1,31 @@
+Official Warehouse Inventory Benchmark
+Job ID: 363357
+Compute node: gl3218.arc-ts.umich.edu
+Allocated CPUs: 1
+Repetition: 2
+Demand scenarios: 500
+Git commit: db25e6f9aebb7d041ba091b06d8301af70d0e4cd
+Start time: 2026-12-05T15:27:58-05:00
+Python 3.6.8
+Model name:          Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz
+
+Warehouse Inventory Optimization - Serial
+-----------------------------------------
+CPU cores requested: 1
+Demand scenarios: 500
+Inventory policies: 513
+Total simulations: 256500
+
+Optimal Inventory Policy
+Reorder point: 100
+Order quantity: 120
+Average total cost: $12238.25
+
+Performance Timings
+Preparation time: 0.171655 seconds
+Policy evaluation time: 47.561331 seconds
+Policy selection time: 0.000053 seconds
+Total runtime: 47.733040 seconds
+
+End time: 2026-12-05T15:28:46-05:00
+Benchmark completed successfully.

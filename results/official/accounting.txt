@@ -1,0 +1,47 @@
+               JobID                        JobName  Partition      State ExitCode  AllocCPUS    Elapsed ElapsedRaw   TotalCPU    CPUTime     ReqMem     MaxRSS                  NodeList 
+-------------------- ------------------------------ ---------- ---------- -------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ------------------------- 
+              363351                benchmark-c1-r1   standard  COMPLETED      0:0          1   00:00:47         47  00:46.953   00:00:47         2G                               gl3218 
+        363351.batch                          batch             COMPLETED      0:0          1   00:00:47         47  00:46.953   00:00:47                 8484K                    gl3218 
+       363351.extern                         extern             COMPLETED      0:0          1   00:00:47         47   00:00:00   00:00:47                                          gl3218 
+              363352                benchmark-c2-r1   standard  COMPLETED      0:0          2   00:00:25         25  00:47.938   00:00:50         2G                               gl3021 
+        363352.batch                          batch             COMPLETED      0:0          2   00:00:25         25  00:47.938   00:00:50                19296K                    gl3021 
+       363352.extern                         extern             COMPLETED      0:0          2   00:00:25         25   00:00:00   00:00:50                                          gl3021 
+              363353                benchmark-c4-r1   standard  COMPLETED      0:0          4   00:00:12         12  00:47.316   00:00:48         2G                               gl3009 
+        363353.batch                          batch             COMPLETED      0:0          4   00:00:12         12  00:47.316   00:00:48                27468K                    gl3009 
+       363353.extern                         extern             COMPLETED      0:0          4   00:00:12         12   00:00:00   00:00:48                                          gl3009 
+              363354                benchmark-c8-r1   standard  COMPLETED      0:0          8   00:00:07          7  00:47.425   00:00:56         2G                               gl3018 
+        363354.batch                          batch             COMPLETED      0:0          8   00:00:07          7  00:47.425   00:00:56                43892K                    gl3018 
+       363354.extern                         extern             COMPLETED      0:0          8   00:00:07          7   00:00:00   00:00:56                                          gl3018 
+              363355               benchmark-c16-r1   standard  COMPLETED      0:0         16   00:00:04          4  00:48.974   00:01:04         2G                               gl3025 
+        363355.batch                          batch             COMPLETED      0:0         16   00:00:04          4  00:48.974   00:01:04                77848K                    gl3025 
+       363355.extern                         extern             COMPLETED      0:0         16   00:00:04          4   00:00:00   00:01:04                                          gl3025 
+              363357                benchmark-c1-r2   standard  COMPLETED      0:0          1   00:00:48         48  00:47.673   00:00:48         2G                               gl3218 
+        363357.batch                          batch             COMPLETED      0:0          1   00:00:48         48  00:47.673   00:00:48                 8412K                    gl3218 
+       363357.extern                         extern             COMPLETED      0:0          1   00:00:48         48   00:00:00   00:00:48                                          gl3218 
+              363360                benchmark-c2-r2   standard  COMPLETED      0:0          2   00:00:24         24  00:47.643   00:00:48         2G                               gl3021 
+        363360.batch                          batch             COMPLETED      0:0          2   00:00:24         24  00:47.643   00:00:48                19132K                    gl3021 
+       363360.extern                         extern             COMPLETED      0:0          2   00:00:24         24   00:00:00   00:00:48                                          gl3021 
+              363361                benchmark-c4-r2   standard  COMPLETED      0:0          4   00:00:12         12  00:46.990   00:00:48         2G                               gl3009 
+        363361.batch                          batch             COMPLETED      0:0          4   00:00:12         12  00:46.990   00:00:48                27524K                    gl3009 
+       363361.extern                         extern             COMPLETED      0:0          4   00:00:12         12   00:00:00   00:00:48                                          gl3009 
+              363364                benchmark-c8-r2   standard  COMPLETED      0:0          8   00:00:07          7  00:47.562   00:00:56         2G                               gl3018 
+        363364.batch                          batch             COMPLETED      0:0          8   00:00:07          7  00:47.562   00:00:56                43924K                    gl3018 
+       363364.extern                         extern             COMPLETED      0:0          8   00:00:07          7   00:00:00   00:00:56                                          gl3018 
+              363365               benchmark-c16-r2   standard  COMPLETED      0:0         16   00:00:04          4  00:48.823   00:01:04         2G                               gl3025 
+        363365.batch                          batch             COMPLETED      0:0         16   00:00:04          4  00:48.823   00:01:04                77012K                    gl3025 
+       363365.extern                         extern             COMPLETED      0:0         16   00:00:04          4   00:00:00   00:01:04                                          gl3025 
+              363366                benchmark-c1-r3   standard  COMPLETED      0:0          1   00:00:49         49  00:48.068   00:00:49         2G                               gl3276 
+        363366.batch                          batch             COMPLETED      0:0          1   00:00:49         49  00:48.068   00:00:49                 8528K                    gl3276 
+       363366.extern                         extern             COMPLETED      0:0          1   00:00:49         49   00:00:00   00:00:49                                          gl3276 
+              363367                benchmark-c2-r3   standard  COMPLETED      0:0          2   00:00:24         24  00:47.571   00:00:48         2G                               gl3021 
+        363367.batch                          batch             COMPLETED      0:0          2   00:00:24         24  00:47.571   00:00:48                19208K                    gl3021 
+       363367.extern                         extern             COMPLETED      0:0          2   00:00:24         24   00:00:00   00:00:48                                          gl3021 
+              363368                benchmark-c4-r3   standard  COMPLETED      0:0          4   00:00:13         13  00:47.119   00:00:52         2G                               gl3009 
+        363368.batch                          batch             COMPLETED      0:0          4   00:00:13         13  00:47.119   00:00:52                27460K                    gl3009 
+       363368.extern                         extern             COMPLETED      0:0          4   00:00:13         13   00:00:00   00:00:52                                          gl3009 
+              363369                benchmark-c8-r3   standard  COMPLETED      0:0          8   00:00:07          7  00:47.730   00:00:56         2G                               gl3018 
+        363369.batch                          batch             COMPLETED      0:0          8   00:00:07          7  00:47.730   00:00:56                43972K                    gl3018 
+       363369.extern                         extern             COMPLETED      0:0          8   00:00:07          7   00:00:00   00:00:56                                          gl3018 
+              363370               benchmark-c16-r3   standard  COMPLETED      0:0         16   00:00:04          4  00:49.061   00:01:04         2G                               gl3025 
+        363370.batch                          batch             COMPLETED      0:0         16   00:00:04          4  00:49.061   00:01:04                77324K                    gl3025 
+       363370.extern                         extern             COMPLETED      0:0         16   00:00:04          4   00:00:00   00:01:04                                          gl3025 
